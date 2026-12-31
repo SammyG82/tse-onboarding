@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getTask, type Task } from "src/api/tasks";
-import { Button, Page } from "src/components";
+import { Button, Page, TaskForm, UserTag } from "src/components";
 import styles from "src/pages/TaskDetail.module.css";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "full", timeStyle: "short" });
@@ -10,6 +10,7 @@ export function TaskDetail() {
   const { id } = useParams<{ id: string }>();
   const [task, setTask] = useState<Task | null>(null);
   const [notFound, setNotFound] = useState<boolean>(false);
+  const [isEditing, setEditing] = useState<boolean>(false);
 
   useEffect(() => {
     if (id === undefined) {
@@ -37,16 +38,26 @@ export function TaskDetail() {
         <Link to="/">Back to home</Link>
       </p>
       {notFound && <p className={styles.notFound}>This task doesn&apos;t exist!</p>}
-      {task && (
+      {task && isEditing && (
+        <TaskForm
+          mode="edit"
+          task={task}
+          onSubmit={(updated) => {
+            setTask(updated);
+            setEditing(false);
+          }}
+        />
+      )}
+      {task && !isEditing && (
         <div className={styles.detail}>
           <div className={styles.titleRow}>
             <span className={styles.title}>{task.title}</span>
-            <Button kind="primary" label="Edit task" />
+            <Button kind="primary" label="Edit task" onClick={() => setEditing(true)} />
           </div>
           <p className={styles.description}>{task.description ?? "(No description)"}</p>
           <div className={styles.field}>
             <span className={styles.fieldLabel}>Assignee</span>
-            <span>{task.assignee ? task.assignee._id : "Not assigned"}</span>
+            <UserTag user={task.assignee} />
           </div>
           <div className={styles.field}>
             <span className={styles.fieldLabel}>Status</span>
