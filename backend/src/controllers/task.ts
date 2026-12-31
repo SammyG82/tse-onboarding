@@ -79,6 +79,46 @@ export const createTask: RequestHandler = async (req, res, next) => {
   }
 };
 
+type UpdateTaskBody = {
+  _id: string;
+  title: string;
+  description?: string;
+  isChecked?: boolean;
+  dateCreated: string;
+};
+
+export const updateTask: RequestHandler = async (req, res, next) => {
+  const errors = validationResult(req);
+  const { id } = req.params;
+  const { _id, title, description, isChecked, dateCreated } = req.body as UpdateTaskBody;
+
+  try {
+    validationErrorParser(errors);
+
+    if (id !== _id) {
+      res.status(400).end();
+      return;
+    }
+
+    const result = await TaskModel.findByIdAndUpdate(id, {
+      title,
+      description,
+      isChecked,
+      dateCreated,
+    });
+
+    if (result === null) {
+      throw createHttpError(404, "Task not found.");
+    }
+
+    const updatedTask = await TaskModel.findById(id);
+
+    res.status(200).json(updatedTask);
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const removeTask: RequestHandler = async (req, res, next) => {
   const { id } = req.params;
 
