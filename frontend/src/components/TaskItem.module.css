@@ -7,6 +7,10 @@
   column-gap: 0.25rem;
 }
 
+.item:hover {
+  background-color: var(--color-surface);
+}
+
 .textContainer {
   height: 100%;
   border-bottom: 1px solid var(--color-text-secondary);
@@ -18,7 +22,8 @@
   overflow: hidden;
 }
 
-.textContainer span {
+.textContainer span,
+.textContainer a {
   width: 100%;
   white-space: nowrap;
   overflow: hidden;
@@ -27,6 +32,12 @@
 
 .title {
   font: var(--font-label);
+  color: inherit;
+  text-decoration: none;
+}
+
+.title:hover {
+  text-decoration: underline;
 }
 
 .description {
