@@ -69,7 +69,7 @@ export const createTask: RequestHandler = async (req, res, next) => {
       title,
       description,
       isChecked,
-      assignee,
+      assignee: assignee || undefined,
       dateCreated: Date.now(),
     });
 
@@ -109,7 +109,7 @@ export const updateTask: RequestHandler = async (req, res, next) => {
       description,
       isChecked,
       dateCreated,
-      assignee,
+      ...(assignee ? { assignee } : { $unset: { assignee: 1 } }),
     });
 
     if (result === null) {

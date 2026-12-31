@@ -2,7 +2,7 @@ import { Dialog } from "@tritonse/tse-constellation";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { updateTask, type Task } from "src/api/tasks";
-import { CheckButton } from "src/components";
+import { CheckButton, UserTag } from "src/components";
 import styles from "src/components/TaskItem.module.css";
 
 export interface TaskItemProps {
@@ -41,6 +41,7 @@ export function TaskItem({ task: initialTask }: TaskItemProps) {
         </Link>
         {task.description && <span className={styles.description}>{task.description}</span>}
       </div>
+      <UserTag user={task.assignee} className={styles.userTag} />
       <Dialog
         styleVersion="styled"
         variant="error"
